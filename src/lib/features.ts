@@ -178,8 +178,9 @@ export function extractAramandiFeatures(
   // MediaPipe x increases rightward:
   //   Left correct  → leftKnee.x  < leftHip.x  → deviation = leftHip.x  − leftKnee.x  > 0
   //   Right correct → rightKnee.x > rightHip.x → deviation = rightKnee.x − rightHip.x > 0
-  const leftKneeDeviation  = lHip.x  - lKnee.x;
-  const rightKneeDeviation = rKnee.x - rHip.x;
+
+  const leftKneeDeviation  = lKnee.x - lHip.x;
+  const rightKneeDeviation = rHip.x - rKnee.x;
 
   // ── 5. Symmetry and stability ─────────────────────────────────────────────
   const kneeBendDelta    = Math.abs(leftKneeAngle - rightKneeAngle);
